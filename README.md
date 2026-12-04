@@ -1,8 +1,6 @@
 # Earthshine as an illumination source at the Moon
 
-Custom reference implementation of the Glenar et al. 2019 ["Earthshine as an illumination source at the Moon"](https://doi.org/10.1016/j.icarus.2018.12.025) paper.
-
-It's a semiempirical model of earthshine at the Moon, which gives Earth's disk-averaged radiance as a function of wavelength (0.3 to 2.5 µm), Earth phase angle and sub-observer latitude and longitude.
+Custom reference implementation of the Glenar et al. 2019 ["Earthshine as an illumination source at the Moon"](https://doi.org/10.1016/j.icarus.2018.12.025) paper. It's a semiempirical model of earthshine at the Moon, which gives Earth's disk-averaged radiance as a function of wavelength (0.3 to 2.5 µm), Earth phase angle and sub-observer latitude and longitude.
 
 This repo is not associated with the authors. 
 
