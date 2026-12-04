@@ -1,0 +1,10 @@
+build/
+build-*/
+CMakeUserPresets.json
+.vscode/
+
+.venv/
+__pycache__/
+.pytest_cache/
+
+paper/
