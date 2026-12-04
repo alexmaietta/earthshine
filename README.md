@@ -36,13 +36,13 @@ const double irradiance = earthshine::IntegrateBand(spectrum);  // 0.064 W/m^2
 ### Python
 
 ```python
-import earthshine as es
+import earthshine
 
-model = es.Model()
-geometry = es.Geometry(phase_deg=4.1, cml_west_deg=174.6, sub_latitude_deg=-1.7)
+model = earthshine.Model()
+geometry = earthshine.Geometry(phase_deg=4.1, cml_west_deg=174.6, sub_latitude_deg=-1.7)
 spectrum = model.compute_irradiance(geometry, solid_angle_sr=9.25e-4)
-spectrum.value               # W m^-2 µm^-1 per channel, NumPy array
-es.integrate_band(spectrum)  # 0.064 W/m^2
+spectrum.value                       # W m^-2 µm^-1 per channel, NumPy array
+earthshine.integrate_band(spectrum)  # 0.064 W/m^2
 ```
 
 Geometry from an ephemeris goes through `compute_observer_geometry` and `compute_earth_solid_angle`, and `spectrum.flags` reports when it falls outside the model's validity range.
