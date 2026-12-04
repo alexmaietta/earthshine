@@ -1,9 +1,5 @@
 # Earthshine as an illumination source at the Moon
 
-![Blue Moon MK1 lander at Connecting Ridge near the lunar south pole, lit only by a nearly full Earth low in the sky behind it](docs/images/earthshine_mk1_connecting_ridge.jpg)
-
-*Blue Moon MK1 lander at Connecting Ridge near the lunar south pole on 12 April 2029, lit by earthshine alone.*
-
 Custom reference implementation of the Glenar et al. 2019 "Earthshine as an illumination source at the Moon" paper.
 
 It's a semiempirical model of earthshine at the Moon, which gives Earth's disk-averaged radiance as a function of wavelength (0.3 to 2.5 µm), Earth phase angle and sub-observer latitude and longitude.
@@ -50,6 +46,12 @@ es.integrate_band(spectrum)  # 0.064 W/m^2
 ```
 
 Geometry from an ephemeris goes through `compute_observer_geometry` and `compute_earth_solid_angle`, and `spectrum.flags` reports when it falls outside the model's validity range.
+
+## Examples
+
+![Blue Moon MK1 lander at Connecting Ridge near the lunar south pole, lit only by a nearly full Earth low in the sky behind it](docs/images/earthshine_mk1_connecting_ridge.jpg)
+
+*Blue Moon MK1 lander at Connecting Ridge near the lunar south pole on 12 April 2029, lit by earthshine alone.*
 
 ## References
 
