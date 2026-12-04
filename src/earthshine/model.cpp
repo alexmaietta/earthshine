@@ -3,14 +3,15 @@
 #include <cstddef>
 #include <stdexcept>
 #include <string>
+#include <vector>
 
 #include "earthshine/constants.h"
-#include "earthshine/phase.h"
 
 namespace earthshine {
 
 Model::Model(const Dataset& dataset)
-    : m_dataset(dataset), m_landFraction(m_dataset.LandFractions()) {}
+    : m_dataset(dataset), m_landFraction(m_dataset.LandFractions()),
+      m_phaseCurve(m_dataset.Broadening()) {}
 
 ValidityFlags Model::CheckValidity(const Geometry& geometry, const Options& options) const {
     ValidityFlags flags = validity::kValid;
@@ -49,10 +50,9 @@ Spectrum Model::ComputeRadiance(const Geometry& geometry, const Options& options
     spectrum.widthUm = m_dataset.ChannelWidthUm();
     spectrum.flags = CheckValidity(geometry, options);
 
-    const double phaseRad = geometry.phaseDeg * kDegToRad;
+    const std::vector<double> phaseCurve = m_phaseCurve.Evaluate(geometry.phaseDeg * kDegToRad);
     for (std::size_t i = 0; i < m_dataset.size(); ++i) {
-        const double radiance = m_dataset.ZeroPhaseRadiance()[i] *
-                                EvaluatePhaseCurve(phaseRad, m_dataset.Broadening()[i]) *
+        const double radiance = m_dataset.ZeroPhaseRadiance()[i] * phaseCurve[i] *
                                 (1.0 + m_dataset.Asymmetry()[i] * asymmetryShift) *
                                 (1.0 + m_dataset.Modulation()[i] * modulationShift);
         spectrum.value.push_back(radiance);

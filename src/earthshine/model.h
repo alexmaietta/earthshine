@@ -3,6 +3,7 @@
 #include "earthshine/dataset.h"
 #include "earthshine/geometry.h"
 #include "earthshine/land_fraction.h"
+#include "earthshine/phase.h"
 #include "earthshine/spectrum.h"
 #include "earthshine/validity.h"
 
@@ -33,6 +34,7 @@ class Model {
   private:
     Dataset m_dataset;
     LandFraction m_landFraction;
+    SpectralPhaseCurve m_phaseCurve;
 };
 
 } // namespace earthshine

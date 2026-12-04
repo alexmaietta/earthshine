@@ -13,6 +13,7 @@ namespace {
 
 using earthshine::EvaluateDoubleHenyeyGreenstein;
 using earthshine::EvaluatePhaseCurve;
+using earthshine::SpectralPhaseCurve;
 
 using earthshine::kDegToRad;
 using earthshine::kPi;
@@ -77,6 +78,23 @@ TEST(PhaseCurve, MatchesIndependentValues) {
 TEST(PhaseCurve, RejectsBroadeningOutsideRange) {
     EXPECT_THROW(EvaluateDoubleHenyeyGreenstein(0.0, -0.1), std::invalid_argument);
     EXPECT_THROW(EvaluateDoubleHenyeyGreenstein(0.0, 1.0), std::invalid_argument);
+}
+
+TEST(SpectralPhaseCurve, MatchesThePerChannelPhaseCurve) {
+    const SpectralPhaseCurve phaseCurve(PublishedBroadening());
+    for (int phaseDeg = 0; phaseDeg <= 60; phaseDeg += 15) {
+        const double phaseRad = phaseDeg * kDegToRad;
+        const std::vector<double> values = phaseCurve.Evaluate(phaseRad);
+        ASSERT_EQ(values.size(), PublishedBroadening().size());
+        for (std::size_t i = 0; i < values.size(); ++i) {
+            EXPECT_DOUBLE_EQ(values[i], EvaluatePhaseCurve(phaseRad, PublishedBroadening()[i]))
+                << "channel " << i << " at " << phaseDeg << " degrees";
+        }
+    }
+}
+
+TEST(SpectralPhaseCurve, RejectsBroadeningOutsideRange) {
+    EXPECT_THROW(SpectralPhaseCurve({0.2, 1.0}), std::invalid_argument);
 }
 
 } // namespace
